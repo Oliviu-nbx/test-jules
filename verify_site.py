@@ -12,12 +12,22 @@ def run_cuj(page):
     page.wait_for_timeout(1000)
     page.screenshot(path="/home/jules/verification/screenshots/about_section.png")
 
-    # 2. Verify Language Toggle
+    # 2. Verify Rooms Section
+    page.click("a[href='#rooms']")
+    page.wait_for_timeout(1000)
+    page.screenshot(path="/home/jules/verification/screenshots/rooms_section.png")
+
+    # 3. Verify Surroundings Section
+    page.click("a[href='#surroundings']")
+    page.wait_for_timeout(1000)
+    page.screenshot(path="/home/jules/verification/screenshots/surroundings_section.png")
+
+    # 4. Verify Language Toggle
     page.click("#lang-switch")
     page.wait_for_timeout(500)
     page.screenshot(path="/home/jules/verification/screenshots/english_version.png")
 
-    # 3. Verify Lightbox
+    # 5. Verify Lightbox
     # Click the first gallery item
     gallery_items = page.query_selector_all("#gallery .group")
     if gallery_items:
@@ -28,7 +38,7 @@ def run_cuj(page):
         page.click("#lightbox button")
         page.wait_for_timeout(500)
 
-    # 4. Mobile Menu Test
+    # 6. Mobile Menu Test
     page.set_viewport_size({"width": 375, "height": 667})
     page.wait_for_timeout(500)
     page.click("#mobile-menu-btn")
