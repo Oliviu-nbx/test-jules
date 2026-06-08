@@ -40,9 +40,26 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
     <style>
-        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Staggered children animation */
+        .stagger-in > * { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .stagger-in.visible > * { opacity: 1; transform: translateY(0); }
+
+        .stagger-in.visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-in.visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-in.visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-in.visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-in.visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-in.visible > *:nth-child(6) { transition-delay: 0.6s; }
+        .stagger-in.visible > *:nth-child(7) { transition-delay: 0.7s; }
+        .stagger-in.visible > *:nth-child(8) { transition-delay: 0.8s; }
+
         .lang-en { display: none; }
     </style>
 </head>
@@ -92,7 +109,8 @@
         <!-- Hero Section -->
         <section id="hero" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=2000" alt="Lake Garda" class="w-full h-full object-cover">
+                <!-- User: Replace with your primary wide-angle shot of the property or view -->
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=2000" alt="Vista panoramica del Lago di Garda e delle colline circostanti" class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-brand-navy/30"></div>
             </div>
 
@@ -131,18 +149,19 @@
                 </h2>
                 <div class="space-y-6 text-gray-600 leading-relaxed font-light">
                     <p>
-                        <span class="lang-it">Immerso nella bellezza senza tempo del Parco Naturale dell'Alto Garda Bresciano, il nostro appartamento a Viale degli Alpini 12 offre un connubio perfetto tra design moderno e calore mediterraneo.</span>
-                        <span class="lang-en">Nestled in the timeless beauty of the Alto Garda Bresciano Natural Park, our apartment at Viale degli Alpini 12 offers a perfect blend of modern design and Mediterranean warmth.</span>
+                        <span class="lang-it">Immaginate di svegliarvi dove il profumo dei pini marittimi incontra la brezza leggera del lago. Situato ai piedi del maestoso Parco Naturale dell'Alto Garda Bresciano, il nostro rifugio in Viale degli Alpini 12 è molto più di un semplice appartamento: è un invito a rallentare e immergersi nella vera essenza del vivere italiano.</span>
+                        <span class="lang-en">Imagine waking up where the scent of maritime pines meets the gentle lake breeze. Nestled at the foot of the majestic Alto Garda Bresciano Natural Park, our sanctuary at Viale degli Alpini 12 is more than just an apartment: it's an invitation to slow down and immerse yourself in the true essence of Italian living.</span>
                     </p>
                     <p>
-                        <span class="lang-it">Ogni dettaglio è stato curato per offrire un'atmosfera sofisticata ma accogliente, ideale per chi cerca tranquillità senza rinunciare al comfort. La vicinanza al lago e i panorami mozzafiato rendono questo luogo una base esclusiva per esplorare le meraviglie della regione.</span>
-                        <span class="lang-en">Every detail has been curated to offer a sophisticated yet welcoming atmosphere, ideal for those seeking tranquility without compromising on comfort. The proximity to the lake and breathtaking views make this location an exclusive base for exploring the region's wonders.</span>
+                        <span class="lang-it">Caratterizzato da una luce naturale che inonda ogni stanza e da un design che celebra la matericità del Mediterraneo, questo spazio offre un equilibrio perfetto tra eleganza contemporanea e calore domestico. Che stiate sorseggiando un caffè sul balcone o esplorando i sentieri panoramici circostanti, qui troverete la pace e il prestigio che cercate per la vostra fuga sul Garda.</span>
+                        <span class="lang-en">Characterized by natural light flooding every room and a design that celebrates Mediterranean textures, this space offers a perfect balance between contemporary elegance and domestic warmth. Whether you are sipping coffee on the balcony or exploring the surrounding panoramic trails, here you will find the peace and prestige you seek for your Garda escape.</span>
                     </p>
                 </div>
             </div>
             <div class="w-full md:w-1/2 grid grid-cols-2 gap-4 fade-in">
-                <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&q=80&w=800" alt="Interior detail" class="w-full h-80 object-cover rounded shadow-lg transform translate-y-8">
-                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="View from balcony" class="w-full h-80 object-cover rounded shadow-lg">
+                <!-- User: Replace these images with your own property photos -->
+                <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&q=80&w=800" alt="Dettaglio degli interni eleganti e moderni dell'appartamento" class="w-full h-80 object-cover rounded shadow-lg transform translate-y-8">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="Scorcio panoramico dal balcone privato verso il Parco Naturale" class="w-full h-80 object-cover rounded shadow-lg">
             </div>
         </section>
 
@@ -160,49 +179,55 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-in">
                     <!-- Gallery Item 1 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800" alt="Living room" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- User: Replace with photo of the Living Room -->
+                    <a href="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=1200" class="glightbox group relative overflow-hidden" data-gallery="apartment">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800" alt="Soggiorno moderno e luminoso con arredi di design" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
-                    </div>
+                    </a>
                     <!-- Gallery Item 2 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=800" alt="Kitchen" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- User: Replace with photo of the Kitchen -->
+                    <a href="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200" class="glightbox group relative overflow-hidden" data-gallery="apartment">
+                        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=800" alt="Cucina completamente attrezzata con elettrodomestici di ultima generazione" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
-                    </div>
+                    </a>
                     <!-- Gallery Item 3 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800" alt="Bedroom" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- User: Replace with photo of the Master Bedroom -->
+                    <a href="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=1200" class="glightbox group relative overflow-hidden" data-gallery="apartment">
+                        <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800" alt="Camera da letto principale spaziosa e accogliente" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
-                    </div>
+                    </a>
                     <!-- Gallery Item 4 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=800" alt="Bathroom" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- User: Replace with photo of the Bathroom -->
+                    <a href="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=1200" class="glightbox group relative overflow-hidden" data-gallery="apartment">
+                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=800" alt="Bagno moderno con finiture di pregio" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
-                    </div>
+                    </a>
                     <!-- Gallery Item 5 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" alt="Terrace" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- User: Replace with photo of the Terrace/Balcony -->
+                    <a href="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" class="glightbox group relative overflow-hidden" data-gallery="apartment">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" alt="Balcone panoramico arredato per momenti di relax" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
-                    </div>
+                    </a>
                     <!-- Gallery Item 6 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=800" alt="Lake view" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <!-- User: Replace with photo of the Lake/Surroundings -->
+                    <a href="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=1200" class="glightbox group relative overflow-hidden" data-gallery="apartment">
+                        <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=800" alt="Splendida vista sul Lago di Garda nei dintorni dell'appartamento" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -218,7 +243,7 @@
                     <div class="w-20 h-1 bg-brand-terracotta mx-auto"></div>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 fade-in">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 stagger-in">
                     <div class="flex flex-col items-center text-center group">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-wifi text-2xl"></i>
@@ -334,8 +359,8 @@
                         <span class="lang-en">Explore the Heart of Garda</span>
                     </h2>
                     <p class="text-gray-300 leading-relaxed font-light mb-8">
-                        <span class="lang-it">Situato a Viale degli Alpini 12, l'appartamento è la porta d'accesso al Parco Naturale dell'Alto Garda Bresciano. Potrete godere di sentieri per escursioni, borghi storici e attività lacustri a pochi minuti di distanza.</span>
-                        <span class="lang-en">Located at Viale degli Alpini 12, the apartment is your gateway to the Alto Garda Bresciano Natural Park. Enjoy hiking trails, historic villages, and lake activities just minutes away.</span>
+                        <span class="lang-it">Viale degli Alpini 12 è il punto di partenza ideale per scoprire un territorio dove la montagna bacia il lago. Toscolano Maderno vi accoglie con la sua storia millenaria, mentre i sentieri del Parco Naturale dell'Alto Garda offrono viste spettacolari che vi lasceranno senza fiato. Dalle spiagge cristalline ai vigneti dell'entroterra, ogni giorno è una nuova avventura.</span>
+                        <span class="lang-en">Viale degli Alpini 12 is the ideal starting point to discover a territory where the mountains kiss the lake. Toscolano Maderno welcomes you with its millenary history, while the trails of the Alto Garda Natural Park offer spectacular views that will take your breath away. From crystalline beaches to inland vineyards, every day is a new adventure.</span>
                     </p>
                     <div class="space-y-4">
                         <div class="flex items-start gap-4">
@@ -349,7 +374,7 @@
                 </div>
                 <div class="w-full md:w-1/2 h-[400px] rounded overflow-hidden shadow-2xl fade-in">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2801.321!2d10.6!3d45.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47819!2sViale%20degli%20Alpini%2C%2012%2C%20Italy!5e0!3m2!1sen!2sit!4v1620000000000!5m2!1sen!2sit"
+                        src="https://www.google.com/maps?q=Viale+degli+Alpini+12,+Toscolano+Maderno,+Italy&output=embed"
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
                     </iframe>
                 </div>
@@ -471,18 +496,13 @@
         </div>
     </footer>
 
-    <!-- Lightbox -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4">
-        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-brand-terracotta transition-colors">
-            <i class="fas fa-times"></i>
-        </button>
-        <img id="lightbox-img" src="" alt="Full size photo" class="max-w-full max-h-full object-contain shadow-2xl">
-    </div>
-
     <!-- WhatsApp Floating Button -->
     <a href="https://wa.me/491708704697" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
         <i class="fab fa-whatsapp text-3xl"></i>
     </a>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
 
     <script>
         // Mobile Menu Logic
@@ -500,45 +520,38 @@
         closeMenuBtn.addEventListener('click', toggleMenu);
         mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
 
-        // Lightbox Logic
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        function openLightbox(src) {
-            lightboxImg.src = src;
-            lightbox.classList.remove('hidden');
-            lightbox.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            lightbox.classList.add('hidden');
-            lightbox.classList.remove('flex');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Close lightbox on background click
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
+        // Initialize GLightbox
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true,
+            autoplayVideos: true
         });
 
         // Language Toggle Logic
         const langSwitch = document.getElementById('lang-switch');
-        let currentLang = 'it';
+        let currentLang = localStorage.getItem('preferredLang') || 'it';
 
-        langSwitch.addEventListener('click', () => {
-            if (currentLang === 'it') {
+        function updateLanguage() {
+            if (currentLang === 'en') {
                 document.querySelectorAll('.lang-it').forEach(el => el.style.display = 'none');
                 document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'inline');
                 langSwitch.textContent = 'IT';
-                currentLang = 'en';
             } else {
                 document.querySelectorAll('.lang-it').forEach(el => el.style.display = 'inline');
                 document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
                 langSwitch.textContent = 'EN';
-                currentLang = 'it';
             }
+        }
+
+        langSwitch.addEventListener('click', () => {
+            currentLang = currentLang === 'it' ? 'en' : 'it';
+            localStorage.setItem('preferredLang', currentLang);
+            updateLanguage();
         });
+
+        // Initialize language
+        updateLanguage();
 
         // Intersection Observer for scroll animations
         const observerOptions = {
@@ -553,7 +566,7 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('.fade-in, .stagger-in').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
