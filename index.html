@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appartamento in affitto — Viale degli Alpini 12, Lago di Garda</title>
-    <meta name="description" content="Elegante appartamento in affitto a Viale degli Alpini 12, vicino al Parco Naturale dell'Alto Garda Bresciano. Il tuo rifugio ideale sul Lago di Garda.">
+    <title id="meta-title">Appartamento in affitto — Viale degli Alpini 12, Lago di Garda</title>
+    <meta id="meta-desc" name="description" content="Elegante appartamento in affitto a Viale degli Alpini 12, vicino al Parco Naturale dell'Alto Garda Bresciano. Il tuo rifugio ideale sul Lago di Garda.">
     <meta name="keywords" content="affitto, appartamento, Lago di Garda, Viale degli Alpini, Parco Naturale Alto Garda Bresciano, vacanze, Italia">
-    <meta property="og:title" content="Appartamento in affitto — Viale degli Alpini 12, Lago di Garda">
-    <meta property="og:description" content="Il tuo rifugio ideale sul Lago di Garda. Elegante, moderno e immerso nella natura.">
+    <meta id="og-title" property="og:title" content="Appartamento in affitto — Viale degli Alpini 12, Lago di Garda">
+    <meta id="og-desc" property="og:description" content="Il tuo rifugio ideale sul Lago di Garda. Elegante, moderno e immerso nella natura.">
     <meta property="og:type" content="website">
 
     <!-- Tailwind CSS -->
@@ -41,9 +41,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
-        .lang-en { display: none; }
+        [lang="it"] .lang-en { display: none; }
+        [lang="en"] .lang-it { display: none; }
     </style>
 </head>
 <body class="bg-brand-white text-brand-charcoal font-sans antialiased">
@@ -160,44 +161,44 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-grid" data-cols-md="3">
                     <!-- Gallery Item 1 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="group relative overflow-hidden cursor-pointer fade-in" onclick="openLightbox('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=1200')">
                         <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800" alt="Living room" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
                     </div>
                     <!-- Gallery Item 2 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="group relative overflow-hidden cursor-pointer fade-in" onclick="openLightbox('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200')">
                         <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=800" alt="Kitchen" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
                     </div>
                     <!-- Gallery Item 3 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="group relative overflow-hidden cursor-pointer fade-in" onclick="openLightbox('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=1200')">
                         <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800" alt="Bedroom" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
                     </div>
                     <!-- Gallery Item 4 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="group relative overflow-hidden cursor-pointer fade-in" onclick="openLightbox('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=1200')">
                         <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=800" alt="Bathroom" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
                     </div>
                     <!-- Gallery Item 5 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="group relative overflow-hidden cursor-pointer fade-in" onclick="openLightbox('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200')">
                         <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" alt="Terrace" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
                         </div>
                     </div>
                     <!-- Gallery Item 6 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="group relative overflow-hidden cursor-pointer fade-in" onclick="openLightbox('https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=1200')">
                         <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=800" alt="Lake view" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <i class="fas fa-search-plus text-white text-3xl"></i>
@@ -218,8 +219,8 @@
                     <div class="w-20 h-1 bg-brand-terracotta mx-auto"></div>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 fade-in">
-                    <div class="flex flex-col items-center text-center group">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 stagger-grid" data-cols-sm="2" data-cols-md="4">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-wifi text-2xl"></i>
                         </div>
@@ -229,7 +230,7 @@
                             <span class="lang-en">Free high-speed connection throughout the property.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-utensils text-2xl"></i>
                         </div>
@@ -242,7 +243,7 @@
                             <span class="lang-en">Modern appliances and everything you need for cooking.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-car text-2xl"></i>
                         </div>
@@ -255,7 +256,7 @@
                             <span class="lang-en">Reserved parking space for guests.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-snowflake text-2xl"></i>
                         </div>
@@ -268,7 +269,7 @@
                             <span class="lang-en">Climate control in every room for maximum comfort.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-sun text-2xl"></i>
                         </div>
@@ -281,7 +282,7 @@
                             <span class="lang-en">Stunning views of the hills and the lake.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-tv text-2xl"></i>
                         </div>
@@ -291,7 +292,7 @@
                             <span class="lang-en">Access to Netflix and other streaming services.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-soap text-2xl"></i>
                         </div>
@@ -304,7 +305,7 @@
                             <span class="lang-en">Available for long-term stays.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
+                    <div class="flex flex-col items-center text-center group fade-in">
                         <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
                             <i class="fas fa-bed text-2xl"></i>
                         </div>
@@ -349,7 +350,7 @@
                 </div>
                 <div class="w-full md:w-1/2 h-[400px] rounded overflow-hidden shadow-2xl fade-in">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2801.321!2d10.6!3d45.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47819!2sViale%20degli%20Alpini%2C%2012%2C%20Italy!5e0!3m2!1sen!2sit!4v1620000000000!5m2!1sen!2sit"
+                        src="https://www.google.com/maps?q=Viale+degli+Alpini+12+Toscolano+Maderno+Italy&output=embed"
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
                     </iframe>
                 </div>
@@ -485,6 +486,20 @@
     </a>
 
     <script>
+        // Language Data
+        const translations = {
+            it: {
+                title: "Appartamento in affitto — Viale degli Alpini 12, Lago di Garda",
+                description: "Elegante appartamento in affitto a Viale degli Alpini 12, vicino al Parco Naturale dell'Alto Garda Bresciano. Il tuo rifugio ideale sul Lago di Garda.",
+                switchLabel: "EN"
+            },
+            en: {
+                title: "Apartment for rent — Viale degli Alpini 12, Lake Garda",
+                description: "Elegant apartment for rent in Viale degli Alpini 12, near the Alto Garda Bresciano Natural Park. Your ideal sanctuary on Lake Garda.",
+                switchLabel: "IT"
+            }
+        };
+
         // Mobile Menu Logic
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const closeMenuBtn = document.getElementById('close-menu-btn');
@@ -517,38 +532,58 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Close lightbox on background click
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
 
-        // Language Toggle Logic
+        // Language Logic
         const langSwitch = document.getElementById('lang-switch');
-        let currentLang = 'it';
+
+        function updateLanguage(lang) {
+            document.documentElement.setAttribute('lang', lang);
+            localStorage.setItem('preferredLang', lang);
+
+            // Update Meta Tags
+            document.title = translations[lang].title;
+            document.getElementById('meta-desc').setAttribute('content', translations[lang].description);
+            document.getElementById('og-title').setAttribute('content', translations[lang].title);
+            document.getElementById('og-desc').setAttribute('content', translations[lang].description);
+
+            // Update Switch Label
+            langSwitch.textContent = translations[lang].switchLabel;
+        }
 
         langSwitch.addEventListener('click', () => {
-            if (currentLang === 'it') {
-                document.querySelectorAll('.lang-it').forEach(el => el.style.display = 'none');
-                document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'inline');
-                langSwitch.textContent = 'IT';
-                currentLang = 'en';
-            } else {
-                document.querySelectorAll('.lang-it').forEach(el => el.style.display = 'inline');
-                document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
-                langSwitch.textContent = 'EN';
-                currentLang = 'it';
-            }
+            const nextLang = document.documentElement.getAttribute('lang') === 'it' ? 'en' : 'it';
+            updateLanguage(nextLang);
         });
 
-        // Intersection Observer for scroll animations
+        // Initialize Language
+        const savedLang = localStorage.getItem('preferredLang') || 'it';
+        updateLanguage(savedLang);
+
+        // Intersection Observer for staggered scroll animations
         const observerOptions = {
-            threshold: 0.1
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+                    const el = entry.target;
+                    const grid = el.closest('.stagger-grid');
+
+                    if (grid) {
+                        const items = Array.from(grid.querySelectorAll('.fade-in'));
+                        const index = items.indexOf(el);
+                        const isMobile = window.innerWidth < 768;
+                        const cols = isMobile ? (grid.dataset.colsSm || 1) : (grid.dataset.colsMd || 1);
+                        const delayStep = 150;
+                        el.style.transitionDelay = `${(index % cols) * delayStep}ms`;
+                    }
+
+                    el.classList.add('visible');
                 }
             });
         }, observerOptions);
