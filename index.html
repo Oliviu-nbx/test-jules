@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
     <title>Appartamento in affitto — Viale degli Alpini 12, Lago di Garda</title>
-    <meta name="description" content="Elegante appartamento in affitto a Viale degli Alpini 12, vicino al Parco Naturale dell'Alto Garda Bresciano. Il tuo rifugio ideale sul Lago di Garda.">
-    <meta name="keywords" content="affitto, appartamento, Lago di Garda, Viale degli Alpini, Parco Naturale Alto Garda Bresciano, vacanze, Italia">
+    <meta name="description" content="Elegante appartamento boutique a Toscolano Maderno. Immerso nella quiete vicino al Parco Naturale dell'Alto Garda Bresciano, il rifugio perfetto tra lago e montagna.">
     <meta property="og:title" content="Appartamento in affitto — Viale degli Alpini 12, Lago di Garda">
-    <meta property="og:description" content="Il tuo rifugio ideale sul Lago di Garda. Elegante, moderno e immerso nella natura.">
+    <meta property="og:description" content="Il tuo rifugio esclusivo tra le sponde del Garda e le vette del Monte Pizzocolo.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=1200">
     <meta property="og:type" content="website">
 
     <!-- Tailwind CSS -->
@@ -17,11 +19,11 @@
             theme: {
                 extend: {
                     colors: {
-                        'brand-white': '#FDFCF8',
-                        'brand-terracotta': '#C05C3F',
-                        'brand-sage': '#8A9A5B',
-                        'brand-navy': '#001F3F',
-                        'brand-charcoal': '#333333',
+                        'med-white': '#FDFCF8',
+                        'med-terracotta': '#C05C3F',
+                        'med-sage': '#8A9A5B',
+                        'med-navy': '#001F3F',
+                        'med-charcoal': '#333333',
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'serif'],
@@ -35,286 +37,311 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
+    <!-- Icons & Libraries -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 
     <style>
-        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-        .lang-en { display: none; }
+        body { background-color: #FDFCF8; }
+        .stagger-item { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .stagger-item.visible { opacity: 1; transform: translateY(0); }
+
+        /* Language handling */
+        [lang="en"] .lang-it { display: none; }
+        [lang="it"] .lang-en { display: none; }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #C05C3F;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDFCF8; }
+        ::-webkit-scrollbar-thumb { background: #8A9A5B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C05C3F; }
     </style>
 </head>
-<body class="bg-brand-white text-brand-charcoal font-sans antialiased">
+<body class="text-med-charcoal font-sans antialiased">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-brand-white/90 backdrop-blur-sm border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-        <div class="font-serif text-xl font-bold tracking-tight text-brand-navy">Viale Alpini 12</div>
+    <nav class="fixed top-0 w-full z-50 bg-med-white/90 backdrop-blur-md border-b border-med-sage/10 px-6 py-5 flex justify-between items-center transition-all duration-300" id="main-nav">
+        <a href="#" class="font-serif text-2xl font-bold tracking-tighter text-med-navy">Viale Alpini 12</a>
 
-        <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
-            <a href="#about" class="hover:text-brand-terracotta transition-colors"><span class="lang-it">Chi Siamo</span><span class="lang-en">About</span></a>
-            <a href="#gallery" class="hover:text-brand-terracotta transition-colors"><span class="lang-it">Galleria</span><span class="lang-en">Gallery</span></a>
-            <a href="#amenities" class="hover:text-brand-terracotta transition-colors"><span class="lang-it">Servizi</span><span class="lang-en">Amenities</span></a>
-            <a href="#location" class="hover:text-brand-terracotta transition-colors"><span class="lang-it">Posizione</span><span class="lang-en">Location</span></a>
-            <a href="#contact" class="hover:text-brand-terracotta transition-colors"><span class="lang-it">Contatti</span><span class="lang-en">Contact</span></a>
+        <div class="hidden lg:flex space-x-10 text-[10px] font-semibold uppercase tracking-[0.2em]">
+            <a href="#about" class="nav-link relative hover:text-med-terracotta transition-colors">
+                <span class="lang-it">L'Appartamento</span><span class="lang-en">The Apartment</span>
+            </a>
+            <a href="#gallery" class="nav-link relative hover:text-med-terracotta transition-colors">
+                <span class="lang-it">Galleria</span><span class="lang-en">Gallery</span>
+            </a>
+            <a href="#amenities" class="nav-link relative hover:text-med-terracotta transition-colors">
+                <span class="lang-it">Comfort</span><span class="lang-en">Amenities</span>
+            </a>
+            <a href="#location" class="nav-link relative hover:text-med-terracotta transition-colors">
+                <span class="lang-it">Dintorni</span><span class="lang-en">Location</span>
+            </a>
+            <a href="#contact" class="nav-link relative hover:text-med-terracotta transition-colors">
+                <span class="lang-it">Contatti</span><span class="lang-en">Contact</span>
+            </a>
         </div>
 
-        <div class="flex items-center space-x-4">
-            <button id="lang-switch" class="text-xs font-bold border border-brand-navy px-2 py-1 hover:bg-brand-navy hover:text-brand-white transition-all uppercase">
-                EN
+        <div class="flex items-center space-x-6">
+            <button id="lang-switch" class="text-[10px] font-bold border border-med-navy/20 px-3 py-1.5 hover:bg-med-navy hover:text-med-white transition-all uppercase tracking-widest">
+                <span class="lang-it">EN</span><span class="lang-en">IT</span>
             </button>
-            <a href="#contact" class="hidden sm:block bg-brand-terracotta text-white px-5 py-2 text-xs uppercase tracking-widest hover:bg-brand-terracotta/90 transition-all">
+            <a href="#contact" class="hidden sm:block bg-med-terracotta text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-med-navy transition-all shadow-sm">
                 <span class="lang-it">Prenota</span><span class="lang-en">Book Now</span>
             </a>
-            <button id="mobile-menu-btn" class="md:hidden text-brand-navy text-2xl">
-                <i class="fas fa-bars"></i>
+            <button id="mobile-menu-btn" class="lg:hidden text-med-navy text-2xl">
+                <i class="fa-solid fa-bars-staggered"></i>
             </button>
         </div>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-white flex flex-col items-center justify-center space-y-8 text-2xl font-serif hidden">
-        <button id="close-menu-btn" class="absolute top-6 right-6 text-brand-navy text-4xl">
-            <i class="fas fa-times"></i>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-med-white flex flex-col items-center justify-center space-y-10 text-3xl font-serif hidden">
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-med-navy text-4xl">
+            <i class="fa-solid fa-xmark"></i>
         </button>
-        <a href="#about" class="mobile-link"><span class="lang-it">Chi Siamo</span><span class="lang-en">About</span></a>
+        <a href="#about" class="mobile-link"><span class="lang-it">L'Appartamento</span><span class="lang-en">The Apartment</span></a>
         <a href="#gallery" class="mobile-link"><span class="lang-it">Galleria</span><span class="lang-en">Gallery</span></a>
-        <a href="#amenities" class="mobile-link"><span class="lang-it">Servizi</span><span class="lang-en">Amenities</span></a>
-        <a href="#location" class="mobile-link"><span class="lang-it">Posizione</span><span class="lang-en">Location</span></a>
+        <a href="#amenities" class="mobile-link"><span class="lang-it">Comfort</span><span class="lang-en">Amenities</span></a>
+        <a href="#location" class="mobile-link"><span class="lang-it">Dintorni</span><span class="lang-en">Location</span></a>
         <a href="#contact" class="mobile-link"><span class="lang-it">Contatti</span><span class="lang-en">Contact</span></a>
-        <a href="#contact" class="bg-brand-terracotta text-white px-8 py-3 text-sm uppercase tracking-widest mobile-link">
-            <span class="lang-it">Prenota Ora</span><span class="lang-en">Book Now</span>
-        </a>
     </div>
 
     <main>
+        <!--
+            IMAGE REPLACEMENT GUIDE:
+            The site currently uses high-quality Unsplash placeholders.
+            To use your own photos:
+            1. Upload your photos to your server or a CDN.
+            2. Replace the 'src' (and 'href' for gallery items) attributes in the sections below.
+            3. Recommended sizes: Hero (2000px wide), Gallery (1200px wide for lightbox, 800px for thumbnails).
+        -->
+
         <!-- Hero Section -->
         <section id="hero" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
-            <div class="absolute inset-0 z-0">
-                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=2000" alt="Lake Garda" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-brand-navy/30"></div>
-            </div>
+            <!-- HERO IMAGE: Replace src with your best wide-angle shot of the apartment or view -->
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=2000"
+                 alt="Veduta sul Lago di Garda"
+                 class="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-[10000ms] ease-out"
+                 id="hero-img">
 
-            <div class="relative z-10 text-center text-white px-6 fade-in">
-                <h1 class="font-serif text-5xl md:text-7xl mb-4 leading-tight">
-                    <span class="lang-it">Il tuo rifugio sul Lago di Garda</span>
-                    <span class="lang-en">Your Sanctuary on Lake Garda</span>
+            <div class="absolute inset-0 bg-med-navy/30 backdrop-grayscale-[0.2]"></div>
+
+            <div class="relative z-10 text-center text-white px-6">
+                <span class="block text-[10px] md:text-xs uppercase tracking-[0.5em] mb-6 stagger-item">Toscolano Maderno</span>
+                <h1 class="font-serif text-5xl md:text-8xl mb-8 leading-[1.1] stagger-item">
+                    <span class="lang-it italic">Il tuo rifugio</span><br>
+                    <span class="lang-it">sul Lago di Garda</span>
+                    <span class="lang-en italic">Your sanctuary</span><br>
+                    <span class="lang-en">on Lake Garda</span>
                 </h1>
-                <p class="text-lg md:text-xl mb-8 font-light tracking-wide max-w-2xl mx-auto">
-                    <span class="lang-it">Eleganza contemporanea e fascino italiano a Viale degli Alpini 12.</span>
-                    <span class="lang-en">Contemporary elegance and Italian charm at Viale degli Alpini 12.</span>
-                </p>
-                <a href="#contact" class="bg-brand-terracotta hover:bg-brand-terracotta/90 text-white px-8 py-4 text-sm uppercase tracking-[0.2em] transition-all inline-block shadow-xl">
-                    <span class="lang-it">Contattaci</span>
-                    <span class="lang-en">Contact Us</span>
-                </a>
+                <div class="stagger-item">
+                    <a href="#contact" class="bg-med-white text-med-navy hover:bg-med-terracotta hover:text-white px-10 py-5 text-[10px] font-bold uppercase tracking-[0.3em] transition-all inline-block shadow-2xl">
+                        <span class="lang-it">Contattaci ora</span>
+                        <span class="lang-en">Contact us now</span>
+                    </a>
+                </div>
             </div>
 
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-                <a href="#about" class="text-white text-2xl opacity-70 hover:opacity-100 transition-opacity">
-                    <i class="fas fa-chevron-down"></i>
-                </a>
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-4">
+                <span class="text-[10px] uppercase tracking-widest text-white/60 rotate-90 origin-left translate-x-2">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-white/60 to-transparent"></div>
             </div>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="py-24 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
-            <div class="w-full md:w-1/2 fade-in">
-                <span class="text-brand-terracotta font-bold text-xs uppercase tracking-[0.3em] mb-4 block">
-                    <span class="lang-it">Benvenuti</span>
-                    <span class="lang-en">Welcome</span>
-                </span>
-                <h2 class="font-serif text-4xl md:text-5xl text-brand-navy mb-8 leading-tight">
-                    <span class="lang-it">Un'esperienza di soggiorno raffinata</span>
-                    <span class="lang-en">A Refined Living Experience</span>
-                </h2>
-                <div class="space-y-6 text-gray-600 leading-relaxed font-light">
-                    <p>
-                        <span class="lang-it">Immerso nella bellezza senza tempo del Parco Naturale dell'Alto Garda Bresciano, il nostro appartamento a Viale degli Alpini 12 offre un connubio perfetto tra design moderno e calore mediterraneo.</span>
-                        <span class="lang-en">Nestled in the timeless beauty of the Alto Garda Bresciano Natural Park, our apartment at Viale degli Alpini 12 offers a perfect blend of modern design and Mediterranean warmth.</span>
-                    </p>
-                    <p>
-                        <span class="lang-it">Ogni dettaglio è stato curato per offrire un'atmosfera sofisticata ma accogliente, ideale per chi cerca tranquillità senza rinunciare al comfort. La vicinanza al lago e i panorami mozzafiato rendono questo luogo una base esclusiva per esplorare le meraviglie della regione.</span>
-                        <span class="lang-en">Every detail has been curated to offer a sophisticated yet welcoming atmosphere, ideal for those seeking tranquility without compromising on comfort. The proximity to the lake and breathtaking views make this location an exclusive base for exploring the region's wonders.</span>
-                    </p>
+        <section id="about" class="py-32 px-6 md:px-12 bg-med-white overflow-hidden">
+            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+                <div class="w-full lg:w-1/2 stagger-item">
+                    <span class="text-med-terracotta font-bold text-[10px] uppercase tracking-[0.4em] mb-6 block">L'Essenza</span>
+                    <h2 class="font-serif text-4xl md:text-6xl text-med-navy mb-10 leading-tight">
+                        <span class="lang-it">Un'oasi di calma tra <span class="italic text-med-sage">lago e cielo</span></span>
+                        <span class="lang-en">An oasis of calm between <span class="italic text-med-sage">lake and sky</span></span>
+                    </h2>
+                    <div class="space-y-8 text-gray-600 leading-relaxed font-light text-lg">
+                        <p>
+                            <span class="lang-it">Situato nell'elegante Viale degli Alpini 12 a Toscolano Maderno, questo appartamento è molto più di una semplice dimora: è un invito a rallentare. Immerso nel silenzio dorato del Parco Naturale dell'Alto Garda Bresciano, la struttura fonde il calore dell'architettura mediterranea con linee contemporanee e raffinate.</span>
+                            <span class="lang-en">Located in the elegant Viale degli Alpini 12 in Toscolano Maderno, this apartment is more than just a place to stay: it is an invitation to slow down. Nestled in the golden silence of the Alto Garda Bresciano Natural Park, the property blends the warmth of Mediterranean architecture with refined contemporary lines.</span>
+                        </p>
+                        <p>
+                            <span class="lang-it">Dalle finestre, il profumo dei pini e degli ulivi si mescola alla brezza fresca che scende dal Monte Pizzocolo, creando un microclima rigenerante. Che siate qui per esplorare i sentieri storici o per godervi un tramonto sul lago, troverete un ambiente curato in ogni dettaglio per garantirvi un'esperienza di pura bellezza.</span>
+                            <span class="lang-en">From the windows, the scent of pines and olive trees mingles with the cool breeze descending from Monte Pizzocolo, creating a regenerating microclimate. Whether you are here to explore historic trails or to enjoy a sunset over the lake, you will find an environment cared for in every detail to ensure an experience of pure beauty.</span>
+                        </p>
+                    </div>
                 </div>
-            </div>
-            <div class="w-full md:w-1/2 grid grid-cols-2 gap-4 fade-in">
-                <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&q=80&w=800" alt="Interior detail" class="w-full h-80 object-cover rounded shadow-lg transform translate-y-8">
-                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="View from balcony" class="w-full h-80 object-cover rounded shadow-lg">
+                <div class="w-full lg:w-1/2 relative stagger-item">
+                    <!-- ABOUT IMAGES: Replace with interior shots -->
+                    <div class="aspect-[4/5] overflow-hidden shadow-2xl relative z-10">
+                        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&q=80&w=1200" alt="Interni eleganti" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-2/3 aspect-square overflow-hidden shadow-xl z-20 border-8 border-med-white hidden md:block">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="Dettaglio balcone" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-med-sage/10 rounded-full -z-10"></div>
+                </div>
             </div>
         </section>
 
         <!-- Gallery Section -->
-        <section id="gallery" class="py-24 bg-gray-50">
+        <section id="gallery" class="py-32 bg-med-navy/5">
             <div class="max-w-7xl mx-auto px-6">
-                <div class="text-center mb-16 fade-in">
-                    <h2 class="font-serif text-4xl md:text-5xl text-brand-navy mb-4">
-                        <span class="lang-it">Galleria Fotografica</span>
-                        <span class="lang-en">Photo Gallery</span>
+                <div class="text-center mb-20 stagger-item">
+                    <span class="text-med-sage font-bold text-[10px] uppercase tracking-[0.4em] mb-4 block">Visual Story</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-med-navy">
+                        <span class="lang-it italic">Ispirazione</span> <span class="lang-it">quotidiana</span>
+                        <span class="lang-en italic">Daily</span> <span class="lang-en">inspiration</span>
                     </h2>
-                    <p class="text-gray-500 uppercase tracking-widest text-xs">
-                        <span class="lang-it">Scorci del tuo prossimo soggiorno</span>
-                        <span class="lang-en">Glimpses of your next stay</span>
-                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
-                    <!-- Gallery Item 1 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800" alt="Living room" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- GALLERY ITEMS: Replace 'href' with the full-size image and 'src' with the thumbnail -->
+                    <a href="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=1200" class="glightbox stagger-item group relative block overflow-hidden aspect-square shadow-md">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800" alt="Living Area" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-med-navy/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white text-[10px] uppercase tracking-widest border border-white px-4 py-2">View Fullsize</span>
                         </div>
-                    </div>
-                    <!-- Gallery Item 2 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=800" alt="Kitchen" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </a>
+                    <a href="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200" class="glightbox stagger-item group relative block overflow-hidden aspect-square shadow-md" data-glightbox="delay:100">
+                        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=800" alt="Gourmet Kitchen" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-med-navy/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white text-[10px] uppercase tracking-widest border border-white px-4 py-2">View Fullsize</span>
                         </div>
-                    </div>
-                    <!-- Gallery Item 3 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800" alt="Bedroom" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </a>
+                    <a href="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=1200" class="glightbox stagger-item group relative block overflow-hidden aspect-square shadow-md" data-glightbox="delay:200">
+                        <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800" alt="Master Bedroom" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-med-navy/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white text-[10px] uppercase tracking-widest border border-white px-4 py-2">View Fullsize</span>
                         </div>
-                    </div>
-                    <!-- Gallery Item 4 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=800" alt="Bathroom" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </a>
+                    <a href="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=1200" class="glightbox stagger-item group relative block overflow-hidden aspect-square shadow-md">
+                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=80&w=800" alt="Modern Bathroom" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-med-navy/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white text-[10px] uppercase tracking-widest border border-white px-4 py-2">View Fullsize</span>
                         </div>
-                    </div>
-                    <!-- Gallery Item 5 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" alt="Terrace" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </a>
+                    <a href="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" class="glightbox stagger-item group relative block overflow-hidden aspect-square shadow-md" data-glightbox="delay:100">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" alt="Terrace Views" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-med-navy/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white text-[10px] uppercase tracking-widest border border-white px-4 py-2">View Fullsize</span>
                         </div>
-                    </div>
-                    <!-- Gallery Item 6 -->
-                    <div class="group relative overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=1200')">
-                        <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=800" alt="Lake view" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-brand-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </a>
+                    <a href="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=1200" class="glightbox stagger-item group relative block overflow-hidden aspect-square shadow-md" data-glightbox="delay:200">
+                        <img src="https://images.unsplash.com/photo-1493246507139-91e8bef99c02?auto=format&fit=crop&q=80&w=800" alt="Local Surroundings" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-med-navy/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <span class="text-white text-[10px] uppercase tracking-widest border border-white px-4 py-2">View Fullsize</span>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Features & Amenities Section -->
-        <section id="amenities" class="py-24 px-6">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-16 fade-in">
-                    <h2 class="font-serif text-4xl md:text-5xl text-brand-navy mb-4">
-                        <span class="lang-it">Servizi & Comfort</span>
-                        <span class="lang-en">Features & Amenities</span>
-                    </h2>
-                    <div class="w-20 h-1 bg-brand-terracotta mx-auto"></div>
+        <!-- Features Section -->
+        <section id="amenities" class="py-32 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 stagger-item">
+                    <div class="max-w-xl">
+                        <span class="text-med-terracotta font-bold text-[10px] uppercase tracking-[0.4em] mb-4 block">Comfort</span>
+                        <h2 class="font-serif text-4xl md:text-5xl text-med-navy">
+                            <span class="lang-it">Tutto ciò che serve per un soggiorno <span class="italic text-med-sage">impeccabile</span></span>
+                            <span class="lang-en">Everything you need for a <span class="italic text-med-sage">flawless</span> stay</span>
+                        </h2>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 fade-in">
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-wifi text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">Wi-Fi High Speed</h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Connessione veloce gratuita in tutta la struttura.</span>
-                            <span class="lang-en">Free high-speed connection throughout the property.</span>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-16">
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-wifi text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">Wi-Fi High Speed</h3>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Connessione in fibra ottica ultra-veloce in ogni stanza.</span>
+                            <span class="lang-en">Ultra-fast fiber optic connection in every room.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-utensils text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">
-                            <span class="lang-it">Cucina Attrezzata</span>
-                            <span class="lang-en">Fully Equipped Kitchen</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-kitchen-set text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">
+                            <span class="lang-it">Cucina Gourmet</span>
+                            <span class="lang-en">Gourmet Kitchen</span>
                         </h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Elettrodomestici moderni e tutto il necessario per cucinare.</span>
-                            <span class="lang-en">Modern appliances and everything you need for cooking.</span>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Elettrodomestici di ultima generazione e set completo di utensili.</span>
+                            <span class="lang-en">Latest generation appliances and full set of utensils.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-car text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">
-                            <span class="lang-it">Parcheggio</span>
-                            <span class="lang-en">Parking</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-square-parking text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">
+                            <span class="lang-it">Parcheggio Privato</span>
+                            <span class="lang-en">Private Parking</span>
                         </h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Posto auto riservato per gli ospiti.</span>
-                            <span class="lang-en">Reserved parking space for guests.</span>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Posto auto riservato all'interno della proprietà.</span>
+                            <span class="lang-en">Reserved parking space within the property.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-snowflake text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">
-                            <span class="lang-it">Aria Condizionata</span>
-                            <span class="lang-en">Air Conditioning</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-snowflake text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">
+                            <span class="lang-it">Climatizzazione</span>
+                            <span class="lang-en">Climate Control</span>
                         </h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Climatizzazione in ogni stanza per il massimo comfort.</span>
-                            <span class="lang-en">Climate control in every room for maximum comfort.</span>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Aria condizionata e riscaldamento autonomo.</span>
+                            <span class="lang-en">Air conditioning and independent heating.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-sun text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">
-                            <span class="lang-it">Balcone Panoramico</span>
-                            <span class="lang-en">Panoramic Balcony</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-mountain-sun text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">
+                            <span class="lang-it">Vista Panoramica</span>
+                            <span class="lang-en">Panoramic View</span>
                         </h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Vista splendida sulle colline e sul lago.</span>
-                            <span class="lang-en">Stunning views of the hills and the lake.</span>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Ampio balcone con vista sulle colline e sulle cime del Garda.</span>
+                            <span class="lang-en">Large balcony with views of the hills and Garda peaks.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-tv text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">Smart TV</h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Accesso a Netflix e altri servizi streaming.</span>
-                            <span class="lang-en">Access to Netflix and other streaming services.</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-tv text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">Smart Entertainment</h3>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">TV 4K con accesso a Netflix, Prime Video e Disney+.</span>
+                            <span class="lang-en">4K TV with access to Netflix, Prime Video, and Disney+.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-soap text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">
-                            <span class="lang-it">Lavatrice</span>
-                            <span class="lang-en">Washing Machine</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-soap text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">
+                            <span class="lang-it">Lavanderia</span>
+                            <span class="lang-en">Laundry</span>
                         </h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Disponibile per soggiorni di lunga durata.</span>
-                            <span class="lang-en">Available for long-term stays.</span>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Lavatrice e asciugatrice disponibili per i nostri ospiti.</span>
+                            <span class="lang-en">Washer and dryer available for our guests.</span>
                         </p>
                     </div>
-                    <div class="flex flex-col items-center text-center group">
-                        <div class="w-16 h-16 rounded-full bg-brand-white shadow-sm border border-gray-100 flex items-center justify-center mb-6 group-hover:bg-brand-terracotta group-hover:text-white transition-all">
-                            <i class="fas fa-bed text-2xl"></i>
-                        </div>
-                        <h3 class="font-medium text-brand-navy mb-2">
-                            <span class="lang-it">Biancheria Premium</span>
-                            <span class="lang-en">Premium Linens</span>
+                    <div class="stagger-item group">
+                        <div class="text-med-terracotta mb-6 transition-transform group-hover:-translate-y-2"><i class="fa-solid fa-shirt text-3xl"></i></div>
+                        <h3 class="font-serif text-xl mb-3">
+                            <span class="lang-it">Biancheria Fine</span>
+                            <span class="lang-en">Fine Linens</span>
                         </h3>
-                        <p class="text-sm text-gray-500 font-light px-4">
-                            <span class="lang-it">Set completi di asciugamani e lenzuola di alta qualità.</span>
-                            <span class="lang-en">Complete sets of high-quality towels and linens.</span>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">
+                            <span class="lang-it">Set di asciugamani in cotone premium e lenzuola di alta qualità.</span>
+                            <span class="lang-en">Premium cotton towel sets and high-quality linens.</span>
                         </p>
                     </div>
                 </div>
@@ -322,127 +349,125 @@
         </section>
 
         <!-- Location Section -->
-        <section id="location" class="py-24 bg-brand-navy text-white overflow-hidden">
-            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
-                <div class="w-full md:w-1/2 fade-in">
-                    <span class="text-brand-terracotta font-bold text-xs uppercase tracking-[0.3em] mb-4 block">
-                        <span class="lang-it">Dintorni</span>
-                        <span class="lang-en">Surroundings</span>
-                    </span>
-                    <h2 class="font-serif text-4xl md:text-5xl mb-8 leading-tight">
-                        <span class="lang-it">Esplora il cuore del Garda</span>
-                        <span class="lang-en">Explore the Heart of Garda</span>
+        <section id="location" class="py-32 bg-med-navy text-med-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-24">
+                <div class="w-full lg:w-2/5 stagger-item">
+                    <span class="text-med-terracotta font-bold text-[10px] uppercase tracking-[0.4em] mb-6 block">Esplorare</span>
+                    <h2 class="font-serif text-4xl md:text-6xl mb-10 leading-tight">
+                        <span class="lang-it">Il cuore pulsante dell'</span><span class="lang-it italic text-med-sage">Alto Garda</span>
+                        <span class="lang-en">The vibrant heart of </span><span class="lang-en italic text-med-sage">Alto Garda</span>
                     </h2>
-                    <p class="text-gray-300 leading-relaxed font-light mb-8">
-                        <span class="lang-it">Situato a Viale degli Alpini 12, l'appartamento è la porta d'accesso al Parco Naturale dell'Alto Garda Bresciano. Potrete godere di sentieri per escursioni, borghi storici e attività lacustri a pochi minuti di distanza.</span>
-                        <span class="lang-en">Located at Viale degli Alpini 12, the apartment is your gateway to the Alto Garda Bresciano Natural Park. Enjoy hiking trails, historic villages, and lake activities just minutes away.</span>
-                    </p>
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-4">
-                            <i class="fas fa-map-marker-alt text-brand-terracotta mt-1"></i>
+                    <div class="space-y-8 text-med-white/70 leading-relaxed font-light text-lg mb-12">
+                        <p>
+                            <span class="lang-it">Siamo situati a pochi passi dalla Valle delle Cartiere, un sito archeologico-industriale di rara bellezza, e ai piedi del maestoso Monte Pizzocolo.</span>
+                            <span class="lang-en">We are located just steps from the Valle delle Cartiere, an industrial-archaeological site of rare beauty, and at the foot of the majestic Monte Pizzocolo.</span>
+                        </p>
+                        <p>
+                            <span class="lang-it">La spiaggia di Toscolano Maderno è raggiungibile con una breve passeggiata, mentre i traghetti vi porteranno a scoprire le perle del lago come Malcesine, Limone e Sirmione.</span>
+                            <span class="lang-en">The beach of Toscolano Maderno is just a short walk away, while ferries will take you to discover lake gems like Malcesine, Limone, and Sirmione.</span>
+                        </p>
+                    </div>
+                    <div class="p-8 border border-med-white/10 bg-med-white/5 backdrop-blur-sm">
+                        <div class="flex items-start gap-6">
+                            <i class="fa-solid fa-location-dot text-med-terracotta text-2xl mt-1"></i>
                             <div>
-                                <h4 class="font-medium">Viale degli Alpini 12</h4>
-                                <p class="text-sm text-gray-400">Lake Garda, Italy</p>
+                                <p class="text-med-white font-serif text-xl mb-1">Viale degli Alpini 12</p>
+                                <p class="text-med-white/40 text-sm uppercase tracking-widest">25088 Toscolano Maderno (BS)</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="w-full md:w-1/2 h-[400px] rounded overflow-hidden shadow-2xl fade-in">
+                <div class="w-full lg:w-3/5 h-[600px] shadow-2xl grayscale-[0.3] hover:grayscale-0 transition-all duration-700 stagger-item">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2801.321!2d10.6!3d45.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47819!2sViale%20degli%20Alpini%2C%2012%2C%20Italy!5e0!3m2!1sen!2sit!4v1620000000000!5m2!1sen!2sit"
-                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2797.777717467614!2d10.61288867683933!3d45.64128522204683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4781944510b646c7%3A0x6334f59c1187498c!2sViale%20degli%20Alpini%2C%2012%2C%2025088%20Toscolano%20Maderno%20BS%2C%20Italy!5e0!3m2!1sen!2sde!4v1709654321000!5m2!1sen!2sde"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="py-24 px-6 bg-brand-white">
+        <section id="contact" class="py-32 px-6">
             <div class="max-w-7xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
-                    <div class="fade-in">
-                        <h2 class="font-serif text-4xl md:text-5xl text-brand-navy mb-8">
-                            <span class="lang-it">Contattaci</span>
-                            <span class="lang-en">Contact Us</span>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+                    <div class="stagger-item">
+                        <span class="text-med-sage font-bold text-[10px] uppercase tracking-[0.4em] mb-6 block">Concierge</span>
+                        <h2 class="font-serif text-5xl md:text-6xl text-med-navy mb-10">
+                            <span class="lang-it">Inizia la tua <br><span class="italic text-med-terracotta">prossima storia</span></span>
+                            <span class="lang-en">Start your <br><span class="italic text-med-terracotta">next story</span></span>
                         </h2>
-                        <p class="text-gray-600 mb-12 font-light">
-                            <span class="lang-it">Siamo pronti ad accogliervi. Scriveteci per informazioni su disponibilità e tariffe.</span>
-                            <span class="lang-en">We are ready to welcome you. Write to us for information on availability and rates.</span>
+                        <p class="text-gray-500 text-lg font-light leading-relaxed mb-16 max-w-md">
+                            <span class="lang-it">Siamo a vostra disposizione per qualsiasi domanda o richiesta speciale. Rispondiamo solitamente entro poche ore.</span>
+                            <span class="lang-en">We are at your disposal for any questions or special requests. We usually respond within a few hours.</span>
                         </p>
 
-                        <div class="space-y-8">
-                            <a href="mailto:marinustegernsee2000@yahoo.de" class="flex items-center gap-6 group">
-                                <div class="w-12 h-12 rounded-full border border-brand-navy flex items-center justify-center group-hover:bg-brand-navy group-hover:text-white transition-all">
-                                    <i class="far fa-envelope"></i>
+                        <div class="space-y-10">
+                            <a href="mailto:marinustegernsee2000@yahoo.de" class="group flex items-center gap-8">
+                                <div class="w-16 h-16 rounded-full border border-med-navy/10 flex items-center justify-center group-hover:bg-med-terracotta group-hover:text-white transition-all duration-500">
+                                    <i class="fa-regular fa-envelope text-xl"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-400 uppercase tracking-widest">Email</p>
-                                    <p class="text-brand-navy">marinustegernsee2000@yahoo.de</p>
+                                    <p class="text-[10px] text-med-sage font-bold uppercase tracking-widest mb-1">Email</p>
+                                    <p class="text-med-navy text-xl font-serif">marinustegernsee2000@yahoo.de</p>
                                 </div>
                             </a>
-                            <a href="tel:+491708704697" class="flex items-center gap-6 group">
-                                <div class="w-12 h-12 rounded-full border border-brand-navy flex items-center justify-center group-hover:bg-brand-navy group-hover:text-white transition-all">
-                                    <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+491708704697" class="group flex items-center gap-8">
+                                <div class="w-16 h-16 rounded-full border border-med-navy/10 flex items-center justify-center group-hover:bg-med-terracotta group-hover:text-white transition-all duration-500">
+                                    <i class="fa-solid fa-phone-volume text-xl"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-400 uppercase tracking-widest">
-                                        <span class="lang-it">Telefono</span>
-                                        <span class="lang-en">Phone</span>
+                                    <p class="text-[10px] text-med-sage font-bold uppercase tracking-widest mb-1">
+                                        <span class="lang-it">Telefono</span><span class="lang-en">Phone</span>
                                     </p>
-                                    <p class="text-brand-navy">+49 170 8704697</p>
+                                    <p class="text-med-navy text-xl font-serif">+49 170 8704697</p>
                                 </div>
                             </a>
-                            <a href="https://wa.me/491708704697" target="_blank" class="flex items-center gap-6 group">
-                                <div class="w-12 h-12 rounded-full border border-brand-navy flex items-center justify-center group-hover:bg-brand-navy group-hover:text-white transition-all">
-                                    <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/491708704697" target="_blank" class="group flex items-center gap-8">
+                                <div class="w-16 h-16 rounded-full border border-med-navy/10 flex items-center justify-center group-hover:bg-[#25D366] group-hover:text-white transition-all duration-500">
+                                    <i class="fa-brands fa-whatsapp text-2xl"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-400 uppercase tracking-widest">WhatsApp</p>
-                                    <p class="text-brand-navy">+49 170 8704697</p>
+                                    <p class="text-[10px] text-med-sage font-bold uppercase tracking-widest mb-1">WhatsApp</p>
+                                    <p class="text-med-navy text-xl font-serif">Direct Message</p>
                                 </div>
                             </a>
                         </div>
                     </div>
 
-                    <div class="bg-white p-8 md:p-12 shadow-2xl rounded-sm fade-in">
-                        <form action="mailto:marinustegernsee2000@yahoo.de" method="post" enctype="text/plain" class="space-y-6">
-                            <div>
-                                <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">
-                                    <span class="lang-it">Nome Completo</span>
-                                    <span class="lang-en">Full Name</span>
+                    <div class="bg-med-white p-10 md:p-16 shadow-2xl border border-med-sage/5 stagger-item">
+                        <form action="mailto:marinustegernsee2000@yahoo.de" method="post" enctype="text/plain" class="space-y-10">
+                            <div class="relative">
+                                <input type="text" name="name" required placeholder=" " class="peer w-full border-b border-gray-200 py-3 focus:outline-none focus:border-med-terracotta bg-transparent transition-all">
+                                <label class="absolute left-0 -top-3.5 text-gray-400 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-med-terracotta pointer-events-none">
+                                    <span class="lang-it">Nome Completo</span><span class="lang-en">Full Name</span>
                                 </label>
-                                <input type="text" name="name" required class="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-brand-terracotta transition-colors bg-transparent">
                             </div>
-                            <div>
-                                <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Email</label>
-                                <input type="email" name="email" required class="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-brand-terracotta transition-colors bg-transparent">
+                            <div class="relative">
+                                <input type="email" name="email" required placeholder=" " class="peer w-full border-b border-gray-200 py-3 focus:outline-none focus:border-med-terracotta bg-transparent transition-all">
+                                <label class="absolute left-0 -top-3.5 text-gray-400 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-med-terracotta pointer-events-none">Email</label>
                             </div>
-                            <div class="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">
-                                        <span class="lang-it">Arrivo</span>
-                                        <span class="lang-en">Check-in</span>
+                            <div class="grid grid-cols-2 gap-10">
+                                <div class="relative">
+                                    <input type="date" name="checkin" placeholder=" " class="peer w-full border-b border-gray-200 py-3 focus:outline-none focus:border-med-terracotta bg-transparent transition-all">
+                                    <label class="absolute left-0 -top-3.5 text-gray-400 text-xs uppercase tracking-widest pointer-events-none">
+                                        <span class="lang-it">Arrivo</span><span class="lang-en">Check-in</span>
                                     </label>
-                                    <input type="date" name="checkin" class="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-brand-terracotta transition-colors bg-transparent">
                                 </div>
-                                <div>
-                                    <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">
-                                        <span class="lang-it">Partenza</span>
-                                        <span class="lang-en">Check-out</span>
+                                <div class="relative">
+                                    <input type="date" name="checkout" placeholder=" " class="peer w-full border-b border-gray-200 py-3 focus:outline-none focus:border-med-terracotta bg-transparent transition-all">
+                                    <label class="absolute left-0 -top-3.5 text-gray-400 text-xs uppercase tracking-widest pointer-events-none">
+                                        <span class="lang-it">Partenza</span><span class="lang-en">Check-out</span>
                                     </label>
-                                    <input type="date" name="checkout" class="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-brand-terracotta transition-colors bg-transparent">
                                 </div>
                             </div>
-                            <div>
-                                <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">
-                                    <span class="lang-it">Messaggio</span>
-                                    <span class="lang-en">Message</span>
+                            <div class="relative">
+                                <textarea name="message" rows="4" required placeholder=" " class="peer w-full border-b border-gray-200 py-3 focus:outline-none focus:border-med-terracotta bg-transparent resize-none transition-all"></textarea>
+                                <label class="absolute left-0 -top-3.5 text-gray-400 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-med-terracotta pointer-events-none">
+                                    <span class="lang-it">Messaggio</span><span class="lang-en">Message</span>
                                 </label>
-                                <textarea name="message" rows="4" required class="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-brand-terracotta transition-colors bg-transparent resize-none"></textarea>
                             </div>
-                            <button type="submit" class="w-full bg-brand-navy text-white py-4 uppercase tracking-[0.2em] text-xs hover:bg-brand-navy/90 transition-all">
-                                <span class="lang-it">Invia Richiesta</span>
-                                <span class="lang-en">Send Request</span>
+                            <button type="submit" class="w-full bg-med-navy text-white py-6 text-[10px] font-bold uppercase tracking-[0.4em] hover:bg-med-terracotta transition-all shadow-xl">
+                                <span class="lang-it">Invia Messaggio</span><span class="lang-en">Send Message</span>
                             </button>
                         </form>
                     </div>
@@ -452,40 +477,68 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-12 px-6 border-t border-gray-100 bg-brand-white">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+    <footer class="py-20 bg-med-white border-t border-med-sage/10 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
             <div class="text-center md:text-left">
-                <div class="font-serif text-xl font-bold tracking-tight text-brand-navy mb-2">Viale Alpini 12</div>
-                <p class="text-gray-400 text-xs uppercase tracking-widest">Lake Garda, Italy</p>
+                <div class="font-serif text-3xl font-bold tracking-tighter text-med-navy mb-4">Viale Alpini 12</div>
+                <p class="text-gray-400 text-[10px] uppercase tracking-[0.5em]">Toscolano Maderno, Italy</p>
             </div>
 
-            <div class="flex space-x-6 text-gray-400">
-                <a href="mailto:marinustegernsee2000@yahoo.de" class="hover:text-brand-terracotta transition-colors"><i class="far fa-envelope text-xl"></i></a>
-                <a href="tel:+491708704697" class="hover:text-brand-terracotta transition-colors"><i class="fas fa-phone-alt text-xl"></i></a>
-                <a href="https://wa.me/491708704697" target="_blank" class="hover:text-brand-terracotta transition-colors"><i class="fab fa-whatsapp text-xl"></i></a>
+            <div class="flex space-x-12 text-med-navy/30">
+                <a href="mailto:marinustegernsee2000@yahoo.de" class="hover:text-med-terracotta transition-colors"><i class="fa-regular fa-envelope text-2xl"></i></a>
+                <a href="tel:+491708704697" class="hover:text-med-terracotta transition-colors"><i class="fa-solid fa-phone-volume text-2xl"></i></a>
+                <a href="https://wa.me/491708704697" target="_blank" class="hover:text-med-terracotta transition-colors"><i class="fa-brands fa-whatsapp text-2xl"></i></a>
             </div>
 
-            <div class="text-gray-400 text-[10px] uppercase tracking-[0.2em]">
+            <div class="text-gray-300 text-[9px] uppercase tracking-[0.3em] font-medium">
                 &copy; 2024 Viale Alpini 12. <span class="lang-it">Tutti i diritti riservati.</span><span class="lang-en">All rights reserved.</span>
             </div>
         </div>
     </footer>
 
-    <!-- Lightbox -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4">
-        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-brand-terracotta transition-colors">
-            <i class="fas fa-times"></i>
-        </button>
-        <img id="lightbox-img" src="" alt="Full size photo" class="max-w-full max-h-full object-contain shadow-2xl">
-    </div>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/491708704697" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-        <i class="fab fa-whatsapp text-3xl"></i>
+    <!-- WhatsApp Floating -->
+    <a href="https://wa.me/491708704697" target="_blank" class="fixed bottom-10 right-10 z-50 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 group">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="absolute right-20 bg-white text-med-navy px-4 py-2 text-[10px] font-bold uppercase tracking-widest shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Chat with us</span>
     </a>
 
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
     <script>
-        // Mobile Menu Logic
+        // Language Logic
+        const langSwitch = document.getElementById('lang-switch');
+        const html = document.documentElement;
+
+        function updateLanguage(lang) {
+            html.setAttribute('lang', lang);
+            localStorage.setItem('preferred-lang', lang);
+
+            // Update SEO Meta tags dynamically
+            const titles = {
+                it: "Appartamento in affitto — Viale degli Alpini 12, Lago di Garda",
+                en: "Apartment for rent — Viale degli Alpini 12, Lake Garda"
+            };
+            const descriptions = {
+                it: "Elegante appartamento boutique a Toscolano Maderno. Immerso nella quiete vicino al Parco Naturale dell'Alto Garda Bresciano, il rifugio perfetto tra lago e montagna.",
+                en: "Elegant boutique apartment in Toscolano Maderno. Nestled in the quiet near the Alto Garda Bresciano Natural Park, the perfect retreat between lake and mountain."
+            };
+
+            document.title = titles[lang];
+            document.querySelector('meta[name="description"]').setAttribute('content', descriptions[lang]);
+            document.querySelector('meta[property="og:title"]').setAttribute('content', titles[lang]);
+            document.querySelector('meta[property="og:description"]').setAttribute('content', descriptions[lang]);
+        }
+
+        langSwitch.addEventListener('click', () => {
+            const newLang = html.getAttribute('lang') === 'it' ? 'en' : 'it';
+            updateLanguage(newLang);
+        });
+
+        // Initialize saved language
+        const savedLang = localStorage.getItem('preferred-lang') || 'it';
+        updateLanguage(savedLang);
+
+        // Mobile Menu
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const closeMenuBtn = document.getElementById('close-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -500,60 +553,48 @@
         closeMenuBtn.addEventListener('click', toggleMenu);
         mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
 
-        // Lightbox Logic
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        function openLightbox(src) {
-            lightboxImg.src = src;
-            lightbox.classList.remove('hidden');
-            lightbox.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            lightbox.classList.add('hidden');
-            lightbox.classList.remove('flex');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Close lightbox on background click
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
+        // GLightbox
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true,
+            autoplayVideos: true
         });
 
-        // Language Toggle Logic
-        const langSwitch = document.getElementById('lang-switch');
-        let currentLang = 'it';
-
-        langSwitch.addEventListener('click', () => {
-            if (currentLang === 'it') {
-                document.querySelectorAll('.lang-it').forEach(el => el.style.display = 'none');
-                document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'inline');
-                langSwitch.textContent = 'IT';
-                currentLang = 'en';
-            } else {
-                document.querySelectorAll('.lang-it').forEach(el => el.style.display = 'inline');
-                document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
-                langSwitch.textContent = 'EN';
-                currentLang = 'it';
-            }
-        });
-
-        // Intersection Observer for scroll animations
+        // Staggered Animations
         const observerOptions = {
-            threshold: 0.1
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    // Staggering effect if part of a grid
+                    const parent = entry.target.parentElement;
+                    if (parent && (parent.classList.contains('grid') || parent.id === 'gallery')) {
+                        const items = Array.from(parent.querySelectorAll('.stagger-item'));
+                        const index = items.indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 100}ms`;
+                    }
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('.stagger-item').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-3', 'shadow-lg');
+                nav.classList.remove('py-5');
+            } else {
+                nav.classList.add('py-5');
+                nav.classList.remove('py-3', 'shadow-lg');
+            }
+        });
     </script>
 </body>
 </html>
